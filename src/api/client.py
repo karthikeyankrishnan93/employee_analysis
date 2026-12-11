@@ -13,7 +13,7 @@ class APIClient:
             response.raise_for_status()
             return{"status": "success", "external_payload": response.json()}
         except Exception as e:
-            logging.error(f"Defensive framework routed network exception safely to offline logs mode: {str(e)}")
+            print(f"[WARNING] Network routed safely to offline logs mode: {str(e)}")
             return {"status": "http_network_offline_mode_active", "external_payload": {"market_index_ratio": 1.0}}
         
 
